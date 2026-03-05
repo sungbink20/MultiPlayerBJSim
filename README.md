@@ -1,4 +1,5 @@
 # Multihand Blackjack Simulator
+<img width="1206" height="584" alt="Screenshot 2026-03-05 at 3 18 21 PM" src="https://github.com/user-attachments/assets/08dbb764-9a97-4112-adb3-a6ac4d67745e" />
 
 A web-based blackjack table with **7 seats**. Join as a player, choose your buy-in, place bets, and play. The backend stores each player’s name, stack, and net profit/loss. Turn order runs from seat 1 through seat 7 (then dealer).
 
