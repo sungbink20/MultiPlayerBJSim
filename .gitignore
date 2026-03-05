@@ -1,0 +1,15 @@
+# Dependencies
+node_modules
+client/node_modules
+
+# Build
+client/dist
+
+# Local data (each clone starts with no players)
+db/players.json
+
+# Env and logs
+.env
+.env.*
+*.log
+.DS_Store

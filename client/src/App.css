@@ -1,0 +1,418 @@
+.app {
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: relative;
+  pointer-events: auto;
+}
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-size: 1.2rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.player-info {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.global-error {
+  background: #5a1a1a;
+  color: #ffb3b3;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.table {
+  background: linear-gradient(160deg, #0d5c0d 0%, #0a3d0a 100%);
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4);
+  border: 6px solid #5c3d1e;
+}
+
+.dealer-area {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dealer-label {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.dealer-hand {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-height: 100px;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .seats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .seats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.seat {
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-height: 120px;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.seat.active {
+  border-color: #f0c040;
+  box-shadow: 0 0 16px rgba(240,192,64,0.4);
+}
+
+.seat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.25rem;
+}
+
+.seat-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.seat-empty button {
+  background: #2a5a2a;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.seat-empty button:hover:not(:disabled) {
+  background: #3a7a3a;
+}
+
+.seat-empty button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.seat-player {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.seat-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 0.25rem;
+}
+
+.seat-stack {
+  color: rgba(255,255,255,0.9);
+}
+
+.seat-pl.win {
+  color: #7fff7f;
+}
+
+.seat-pl.lose {
+  color: #ff9f9f;
+}
+
+.seat-bet {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.seat-bet input {
+  width: 70px;
+  padding: 0.35rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.seat-bet button,
+.seat-actions button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  background: #2a5a2a;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.seat-bet button:hover,
+.seat-actions button:hover {
+  background: #3a7a3a;
+}
+
+.seat-hands {
+  margin: 0.5rem 0;
+}
+
+.hand {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.seat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.seat-bet-amount {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.seat-payout {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.seat-payout.win {
+  color: #7fff7f;
+}
+
+.seat-payout.lose {
+  color: #ff7f7f;
+}
+
+.leave-btn {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  background: rgba(180,60,60,0.8);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.leave-btn:hover {
+  background: rgba(200,80,80,0.9);
+}
+
+.seat-error {
+  font-size: 0.75rem;
+  color: #ff9999;
+  margin-top: 0.25rem;
+}
+
+.card {
+  width: 52px;
+  height: 72px;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  border: 1px solid #ddd;
+}
+
+.card.red {
+  color: #c00;
+}
+
+.card .rank {
+  line-height: 1;
+}
+
+.card .suit {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #1a3a5c 0%, #2a5a8c 100%);
+  color: transparent;
+  border: 1px solid #2a4a6c;
+}
+
+.table-actions {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.table-actions button {
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  background: #2a5a2a;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 0.5rem;
+}
+
+.table-actions button:hover {
+  background: #3a7a3a;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #2a2a2a;
+  padding: 1.5rem;
+  border-radius: 12px;
+  min-width: 280px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.modal label input[type="text"],
+.modal label input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.stack-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.stack-option {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.stack-option:hover,
+.stack-option.active {
+  background: #2a5a2a;
+  border-color: rgba(255,255,255,0.4);
+}
+
+.stack-custom {
+  width: 100px;
+  padding: 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.modal input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.modal-actions button:first-child {
+  background: #2a5a2a;
+  color: #fff;
+}
+
+.modal-actions button:last-child {
+  background: transparent;
+  color: #ccc;
+}
+
+.modal-actions button:hover {
+  opacity: 0.9;
+}
